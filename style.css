@@ -1,0 +1,650 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    transition:0.4s;
+    overflow-x:hidden;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark-mode{
+    background:#0f172a;
+    color:white;
+}
+
+body.dark-mode .sidebar{
+    background:#020617;
+}
+
+body.dark-mode .card,
+body.dark-mode .welcome,
+body.dark-mode table,
+body.dark-mode .form-box,
+body.dark-mode .clock-box,
+body.dark-mode .calendar-box{
+    background:#1e293b;
+    color:white;
+}
+
+body.dark-mode table td{
+    color:white;
+}
+
+body.dark-mode input{
+    background:#334155;
+    color:white;
+    border:none;
+}
+
+body.dark-mode .topbar{
+    color:white;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.bg-login{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+    135deg,
+    #2563eb,
+    #1e3a8a,
+    #0f172a
+    );
+    overflow:hidden;
+}
+
+.bg-login::before{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,0.1);
+    border-radius:50%;
+    top:-100px;
+    left:-100px;
+    animation:float1 6s infinite;
+}
+
+.bg-login::after{
+    content:'';
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50%;
+    bottom:-100px;
+    right:-100px;
+    animation:float2 8s infinite;
+}
+
+.login-container{
+    width:370px;
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 10px 40px rgba(0,0,0,0.3);
+    text-align:center;
+    animation:fadeIn 1s ease;
+    position:relative;
+    z-index:10;
+}
+
+.login-icon{
+    width:80px;
+    height:80px;
+    background:white;
+    margin:auto;
+    margin-bottom:20px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    color:#2563eb;
+}
+
+.login-container h1{
+    color:white;
+    margin-bottom:10px;
+}
+
+.login-container p{
+    color:#e2e8f0;
+    margin-bottom:20px;
+}
+
+.login-container input{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    transition:0.3s;
+}
+
+.login-container input::placeholder{
+    color:#cbd5e1;
+}
+
+.login-container input:focus{
+    outline:none;
+    transform:scale(1.02);
+    box-shadow:0 0 15px rgba(255,255,255,0.3);
+}
+
+.login-container button{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#2563eb;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-container button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(255,255,255,0.3);
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#1e293b;
+    position:fixed;
+    padding:20px;
+    transition:0.3s;
+}
+
+.sidebar h2{
+    color:white;
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-top:15px;
+}
+
+.sidebar ul li a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    padding:12px;
+    border-radius:10px;
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.sidebar ul li a:hover{
+    background:#2563eb;
+    transform:translateX(5px);
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main{
+    margin-left:270px;
+    padding:30px;
+    animation:slideMain 0.7s ease;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn,
+.toggle-theme,
+.edit,
+.hapus{
+    padding:10px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn{
+    background:#2563eb;
+}
+
+.toggle-theme{
+    background:#0f172a;
+}
+
+.edit{
+    background:orange;
+}
+
+.hapus{
+    background:red;
+}
+
+.btn:hover,
+.toggle-theme:hover,
+.edit:hover,
+.hapus:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* =========================
+   CARD
+========================= */
+
+.cards{
+    display:flex;
+    gap:20px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    flex:1;
+    min-width:220px;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+    animation:fadeIn 0.8s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(37,99,235,0.3);
+}
+
+.card h3{
+    color:gray;
+    margin-bottom:10px;
+}
+
+.card h1{
+    color:#2563eb;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+    margin-top:30px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+}
+
+table th,
+table td{
+    padding:15px;
+    text-align:left;
+}
+
+table tr{
+    transition:0.2s;
+}
+
+table tr:hover{
+    background:#eff6ff;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-box{
+    width:500px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    animation:fadeIn 0.8s ease;
+}
+
+.form-box input{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.form-box input:focus{
+    outline:none;
+    border:1px solid #2563eb;
+    box-shadow:0 0 10px rgba(37,99,235,0.3);
+}
+
+.form-box button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.form-box button:hover{
+    transform:scale(1.03);
+}
+
+/* =========================
+   CLOCK
+========================= */
+
+.clock-box{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    margin-top:20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.clock{
+    font-size:35px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+.date{
+    margin-top:10px;
+    color:gray;
+}
+
+/* =========================
+   CALENDAR
+========================= */
+
+.calendar-box{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:10px;
+    margin-top:15px;
+}
+
+.calendar div{
+    background:#eff6ff;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.calendar div:hover{
+    background:#2563eb;
+    color:white;
+    transform:scale(1.1);
+}
+
+/* =========================
+   WELCOME BOX
+========================= */
+
+.welcome{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    margin-top:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#e2e8f0;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#2563eb;
+    border-radius:10px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes slideMain{
+
+    from{
+        opacity:0;
+        transform:translateX(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+
+}
+
+@keyframes float1{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(20px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+@keyframes float2{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .cards{
+        flex-direction:column;
+    }
+
+    .form-box{
+        width:100%;
+    }
+
+}
+
+/* Gambar buku  */
+.img-buku{
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.3s;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+.img-buku-hover{
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(37, 99, 235,0.4);
+}
+
+.img-buku{
+    width:100px;
+    height:130px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.img-buku:hover{
+    transform:scale(1.1);
+}   
+
+/* Dashborad */
+.welcome h2{
+    color:#2563eb;
+    font-size:30px;
+}
+
+.welcome p{
+    font-size:17px;
+    line-height:30px;
+}
+
+.welcome{
+    animation:fadeIn 1s ease;
+}
+
+/* =========================
+   OWNER WEBSITE
+========================= */
+
+.owner{
+    margin-top:30px;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    animation:fadeIn 1s ease;
+    transition:0.3s;
+}
+
+.owner:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(37,99,235,0.3);
+}
+
+.owner h3{
+    color:#2563eb;
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.owner p{
+    font-size:18px;
+    font-weight:bold;
+    color:#334155;
+}
+
+/* DARK MODE */
+
+body.dark-mode .owner{
+    background:#1e293b;
+}
+
+body.dark-mode .owner p{
+    color:white;
+}
